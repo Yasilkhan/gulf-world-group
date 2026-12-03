@@ -1,5 +1,5 @@
 .promotion {
-  --color-background: rgba(32, 40, 45, 1);
+  --color-background: rgba(0, 37, 84, 1);
   --color-foreground: rgba(255, 255, 255, 1);
   --color-foreground-heading: rgba(255, 255, 255, 1);
   --color-foreground-subheading: rgba(255, 255, 255, 1); }
@@ -39,7 +39,7 @@
   background-color: var(--color-background); }
 
 .promotion-item {
-  --color-border: rgba(32, 40, 45, 1);
+  --color-border: rgba(0, 37, 84, 1);
   padding: 30px 24px;
   width: 50%; }
 
@@ -128,7 +128,7 @@
   background: var(--color-background); }
 
 .promotion-has-column .promotion-item {
-  --color-background: rgba(32, 40, 45, 1);
+  --color-background: rgba(0, 37, 84, 1);
   --color-foreground: rgba(255, 255, 255, 1);
   --color-foreground-heading: rgba(255, 255, 255, 1);
   --shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
@@ -186,8 +186,8 @@
 
 .promotion-media-wrap .counter-item {
   --color-background: rgba(255, 255, 255, 0.3);
-  --color-foreground: rgba(32, 40, 45, 1);
-  --color-foreground-heading: rgba(32, 40, 45, 1);
+  --color-foreground: rgba(0, 37, 84, 1);
+  --color-foreground-heading: rgba(0, 37, 84, 1);
   background: var(--color-background);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);

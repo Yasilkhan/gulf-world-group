@@ -50,6 +50,7 @@ AOS.init({
   };
 
   window.addEventListener("load", scheduleRefresh);
+  window.addEventListener("pageshow", revealAllVisible);
   window.addEventListener("scroll", revealAllVisible, { passive: true });
   document.addEventListener(
     "load",
@@ -81,11 +82,15 @@ class StickyHeader extends HTMLElement {
       this.getAttribute("data-sticky-type") === "reduce-logo-size";
     this.headerBounds = {};
 
+    this.onResizeHandler = this.setHeaderHeight.bind(this);
     this.setHeaderHeight();
 
     window
       .matchMedia("(max-width: 990px)")
-      .addEventListener("change", this.setHeaderHeight.bind(this));
+      .addEventListener("change", this.onResizeHandler);
+    window.addEventListener("resize", this.onResizeHandler, { passive: true });
+    window.addEventListener("orientationchange", this.onResizeHandler, { passive: true });
+    window.addEventListener("load", this.onResizeHandler, { passive: true });
 
     if (this.headerIsAlwaysSticky) {
       this.header.classList.add("header-sticky");
@@ -101,14 +106,16 @@ class StickyHeader extends HTMLElement {
   }
 
   setHeaderHeight() {
-    document.documentElement.style.setProperty(
-      "--header-height",
-      `${this.header.offsetHeight}px`
-    );
+    if (!this.header) return;
+    const h = this.header.offsetHeight || 70;
+    document.documentElement.style.setProperty("--header-height", `${h}px`);
   }
 
   disconnectedCallback() {
     window.removeEventListener("scroll", this.onScrollHandler);
+    window.removeEventListener("resize", this.onResizeHandler);
+    window.removeEventListener("orientationchange", this.onResizeHandler);
+    window.removeEventListener("load", this.onResizeHandler);
   }
 
   createObserver() {
@@ -501,6 +508,13 @@ class ProjectSlider extends HTMLElement {
 
   init() {
     this.slider = new Swiper(this.swiper, {
+      loop: true,
+      speed: 700,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
       navigation: {
         nextEl: this.next,
         prevEl: this.prev,

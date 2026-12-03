@@ -2,11 +2,11 @@
   --submenu-radius: 8px;
   --submenu-padding: 10px;
   --color-background: rgba(255, 255, 255, 1);
-  --color-foreground: rgba(32, 40, 45, 1);
+  --color-foreground: rgba(0, 37, 84, 1);
   --color-foreground-heading: rgba(28, 37, 57, 1);
-  --color-primary: rgba(32, 40, 45, 1);
+  --color-primary: rgba(0, 37, 84, 1);
   --color-primary-background: rgba(240, 237, 239, 0);
-  --color-primary-hover: rgba(32, 40, 45, 1);
+  --color-primary-hover: rgba(0, 37, 84, 1);
   --color-primary-background-hover: rgba(233, 233, 233, 1);
 }
 
@@ -256,11 +256,11 @@
 @media (max-width: 991px) {
   .header-nav {
     --color-background: rgba(242, 242, 242, 1);
-    --color-foreground: rgba(32, 40, 45, 1);
+    --color-foreground: rgba(0, 37, 84, 1);
     --color-foreground-heading: rgba(28, 37, 57, 1);
-    --color-primary: rgba(32, 40, 45, 1);
+    --color-primary: rgba(0, 37, 84, 1);
     --color-primary-background: rgba(240, 237, 239, 0);
-    --color-primary-hover: rgba(32, 40, 45, 1);
+    --color-primary-hover: rgba(0, 37, 84, 1);
     --color-primary-background-hover: rgba(233, 233, 233, 1);
     position: fixed;
     right: 0;
