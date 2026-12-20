@@ -35,6 +35,8 @@
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
@@ -947,7 +949,7 @@
                       Tell us your office or setup needs — our Abu Shagara team will reply promptly.
                     </p>
                   </div>
-                  <form action="#" class="form contact-form" data-aos="fade-up">
+                  <form id="submit-form" action="#" class="form contact-form" data-aos="fade-up">
                     <div class="field">
                       <label for="ContactForm-name" class="visually-hidden">
                         Your Name
@@ -968,7 +970,7 @@
                       <input
                         id="ContactForm-email"
                         class="text-16"
-                        type="text"
+                        type="email"
                         placeholder="Email Here *"
                         name="email"
                         required
@@ -1023,8 +1025,9 @@
                           </svg>
                         </span>
                       </button>
-                    </div>
-                  </form>
+                  </div>
+                  <p id="form-status" role="status" aria-live="polite" style="display:none;margin-top:12px;font-size:15px;font-weight:500;"></p>
+                </form>
                 </div>
               </div>
             </div>
@@ -1602,5 +1605,55 @@
     <!-- all js -->
     <script src="assets/js/vendor.js" defer></script>
     <script src="assets/js/main.js" defer></script>
+  <script>
+    (() => {
+      const form = document.getElementById("submit-form");
+      if (!form) return;
+
+      const submitBtn = form.querySelector("button[type='submit']");
+      const btnTextNode = Array.from(submitBtn.childNodes).find(
+        (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
+      );
+      const originalText = btnTextNode ? btnTextNode.textContent : "Request a Quote";
+
+      const statusEl = document.getElementById("form-status");
+      const showStatus = (message, isError) => {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.style.display = "block";
+        statusEl.style.color = isError ? "#ffb4b4" : "#d1fae5";
+      };
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-busy", "true");
+        if (btnTextNode) btnTextNode.textContent = "Sending... ";
+        if (statusEl) statusEl.style.display = "none";
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+        try {
+          const response = await fetch("https://script.google.com/macros/s/AKfycbyUQYOU4gzBF1gmqlIs2PpBHGGlfVnPtaMVmL1I2m6jp4B_07faAkM0OSJ-7YUPxZfn8Q/exec", {
+            method: "POST",
+            body: new URLSearchParams(new FormData(form)),
+            keepalive: true,
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error("Request failed");
+          form.reset();
+          showStatus("Thank you! Your enquiry has been sent. Our Sharjah team will reply shortly.", false);
+        } catch (err) {
+          showStatus("Unable to send right now. Please try again or call +971 2 62 62 000.", true);
+        } finally {
+          clearTimeout(timeoutId);
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute("aria-busy");
+          if (btnTextNode) btnTextNode.textContent = originalText;
+        }
+      });
+    })();
+  </script>
   </body>
 </html>
