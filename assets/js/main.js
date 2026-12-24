@@ -615,6 +615,13 @@ class TeamSlider extends HTMLElement {
 
   init() {
     this.slider = new Swiper(this.swiper, {
+      loop: true,
+      speed: 700,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
       pagination: {
         el: this.pagination,
         clickable: true,
